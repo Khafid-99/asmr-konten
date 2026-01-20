@@ -1,0 +1,10 @@
+# Vercel Deployment Configuration
+# Uncomment dan sesuaikan jika diperlukan
+
+[build]
+command = "npm run build"
+functions = "api/*"
+publish = "dist"
+
+[env]
+NODE_ENV = "production"

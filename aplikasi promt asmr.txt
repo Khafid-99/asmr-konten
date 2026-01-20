@@ -1,0 +1,145 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Copy } from "lucide-react";
+
+const lokasiList = [
+  "Hutan pinus berkabut","Hutan hujan tropis","Hutan bambu Jepang","Pegunungan bersalju","Lembah hijau berkabut",
+  "Padang rumput luas","Savana Afrika","Pantai pasir putih sepi","Pantai berbatu","Danau pegunungan",
+  "Sungai kecil di hutan","Air terjun tersembunyi","Delta sungai","Laut tenang horizon luas",
+  "Desa pegunungan tradisional","Jalan pedesaan berkabut","Taman Jepang Zen","Kota kecil hujan malam",
+  "Reruntuhan alam kuno","Lembah fantasi cinematic"
+];
+
+const suaraAlamList = [
+  "Aliran sungai lembut","Gemericik air batu","Ombak pantai pelan","Air hujan ringan","Hujan di atap kayu",
+  "Tetesan air gua","Air danau beriak","Air terjun jauh","Angin lembut pepohonan","Angin pegunungan",
+  "Angin gurun","Desiran daun kering","Api unggun","Salju jatuh","Gemerisik rumput",
+  "Kabut bergerak","Petir jauh","Hening alami","Resonansi gua","Angin pantai malam"
+];
+
+const suaraHewanList = [
+  "Burung berkicau pagi","Burung malam","Burung laut","Burung tropis","Burung migrasi",
+  "Jangkrik malam","Serangga hutan","Belalang","Lebah jauh","Katak rawa",
+  "Kodok hujan","Rusa jauh","Serigala jauh","Gajah savana","Kuda padang rumput",
+  "Ikan melompat","Lumba-lumba jauh","Anjing desa jauh","Hewan liar jauh","Tanpa suara hewan"
+];
+
+const waktuList = [
+  "Pagi berkabut","Pagi cerah dingin","Sunrise keemasan","Pagi hujan","Pagi berembun",
+  "Siang berawan","Siang tropis","Siang sejuk pegunungan","Sore keemasan","Sunset jingga",
+  "Sore mendung","Sore pasca hujan","Blue hour cinematic","Malam berbintang","Malam hujan",
+  "Malam bulan purnama","Malam berkabut","Malam sunyi","Twilight calm","Eternal dusk"
+];
+
+const gayaList = [
+  "Cinematic 8K Ultra Realistic","Slow cinema","Film look natural","IMAX nature","Minimalist calm",
+  "Zen ambience","Static camera meditation","Dreamy soft focus","Fantasy realism","Hyper realistic",
+  "Analog film grain","AI ultra-detailed","Unreal Engine cinematic","Photorealistic render",
+  "Virtual nature film","Documentary nature","Nature vlog cinematic","Matte painting landscape",
+  "Ambient visual therapy","Slow living aesthetic"
+];
+
+const moodList = [
+  "Cozy hangat dan aman",
+  "Lonely sunyi reflektif",
+  "Mystical magis dan misterius",
+  "Peaceful tenang dan damai"
+];
+
+const presetList = {
+  "ASMR Sleep": {
+    lokasi: "Hutan pinus berkabut",
+    suaraAlam: "Angin lembut pepohonan",
+    suaraHewan: "Jangkrik malam",
+    waktu: "Malam sunyi",
+    gaya: "Zen ambience",
+    mood: "Peaceful tenang dan damai"
+  },
+  "Rain Therapy": {
+    lokasi: "Kota kecil hujan malam",
+    suaraAlam: "Air hujan ringan",
+    suaraHewan: "Tanpa suara hewan",
+    waktu: "Malam hujan",
+    gaya: "Ambient visual therapy",
+    mood: "Cozy hangat dan aman"
+  },
+  "Anxiety Relief": {
+    lokasi: "Danau pegunungan",
+    suaraAlam: "Aliran sungai lembut",
+    suaraHewan: "Burung berkicau pagi",
+    waktu: "Pagi berkabut",
+    gaya: "Slow cinema",
+    mood: "Peaceful tenang dan damai"
+  }
+};
+
+export default function ASMRPromptGenerator() {
+  const [lokasi, setLokasi] = useState(lokasiList[0]);
+  const [suaraAlam, setSuaraAlam] = useState(suaraAlamList[0]);
+  const [suaraHewan, setSuaraHewan] = useState(suaraHewanList[0]);
+  const [waktu, setWaktu] = useState(waktuList[0]);
+  const [gaya, setGaya] = useState(gayaList[0]);
+  const [mood, setMood] = useState(moodList[0]);
+
+  const prompt = `VIDEO PROMPT ASMR CINEMATIC 8K\n\nVisual pemandangan ${lokasi} dengan kamera statis tanpa gerakan. Fokus pada ketenangan, detail alami, dan suasana immersive.\n\nAUDIO AMBIENCE:\n- Suara alam: ${suaraAlam}\n- Suara hewan: ${suaraHewan}\n- Tanpa musik, tanpa suara manusia\n\nWAKTU, MOOD & EMOSI:\n${waktu} dengan nuansa emosi ${mood}. Atmosfer konsisten, menenangkan pikiran.\n\nGAYA VISUAL:\n${gaya}, warna natural, depth of field alami, stabil, tanpa efek berlebihan.\n\nNEGATIVE PROMPT:\nmanusia, teks, logo, watermark, kamera bergerak, zoom, pan, tilt, dolly, glitch, noise, transisi, efek dramatis.`;
+
+  const applyPreset = (name) => {
+    const p = presetList[name];
+    if (!p) return;
+    setLokasi(p.lokasi);
+    setSuaraAlam(p.suaraAlam);
+    setSuaraHewan(p.suaraHewan);
+    setWaktu(p.waktu);
+    setGaya(p.gaya);
+    setMood(p.mood);
+  };
+
+  const renderSelect = (label, value, setValue, list) => (
+    <Select onValueChange={setValue} defaultValue={value}>
+      <SelectTrigger><SelectValue placeholder={label} /></SelectTrigger>
+      <SelectContent>
+        {list.map((item) => (
+          <SelectItem key={item} value={item}>{item}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 p-6 text-white">
+      <h1 className="text-3xl font-bold mb-2">ASMR Cinematic Prompt Generator</h1>
+      <p className="text-slate-300 mb-6">Dropdown super lengkap untuk video ASMR, ambience & cinematic 8K Ultra</p>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <Card className="bg-slate-900/60">
+          <CardContent className="space-y-4 p-4">
+            {renderSelect("Lokasi Pemandangan", lokasi, setLokasi, lokasiList)}
+            {renderSelect("Suara Alam", suaraAlam, setSuaraAlam, suaraAlamList)}
+            {renderSelect("Suara Hewan", suaraHewan, setSuaraHewan, suaraHewanList)}
+            {renderSelect("Suasana Waktu", waktu, setWaktu, waktuList)}
+            {renderSelect("Gaya Visual", gaya, setGaya, gayaList)}
+            {renderSelect("Mood Emosi", mood, setMood, moodList)}
+
+            <div className="grid grid-cols-1 gap-2 pt-2">
+              <Button variant="secondary" onClick={() => applyPreset("ASMR Sleep")}>Preset: ASMR Sleep</Button>
+              <Button variant="secondary" onClick={() => applyPreset("Rain Therapy")}>Preset: Rain Therapy</Button>
+              <Button variant="secondary" onClick={() => applyPreset("Anxiety Relief")}>Preset: Anxiety Relief</Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-slate-900/60">
+          <CardContent className="p-4 space-y-3">
+            <Textarea value={prompt} readOnly className="h-[440px] bg-slate-950 text-slate-100" />
+            <Button className="w-full flex gap-2" onClick={() => navigator.clipboard.writeText(prompt)}>
+              <Copy className="w-4 h-4" /> Salin Prompt
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
